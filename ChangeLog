@@ -1,3 +1,31 @@
+2026-11-27  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* [BOM]
+	Aggiornamento dipendenze
+	- Spring Boot: 4.1.2 -> 4.1.3
+	- Spring Framework: 7.0.10 -> 7.0.11
+	- Spring Security: 7.1.2 -> 7.1.3
+	- Spring Data: 2026.0.2 -> 2026.0.3
+	- Hibernate ORM: 7.4.15.Final -> 7.4.17.Final
+	- Logback: 1.6.6 -> 1.6.8
+	- PostgreSQL JDBC: 42.7.14 -> 42.7.15
+	- Microsoft SQL Server JDBC: 13.6.2.jre11 -> 13.6.3.jre11
+	- Swagger v1 (swagger-annotations): 1.6.16 -> 1.6.17
+	- Apache Commons Lang3: 3.21.0 -> 3.22.0
+	- Mockito: 5.24.0 -> 5.25.0
+	- OpenAPI Generator: 7.27.0 -> 7.28.0
+
+	Spring Boot 4.2, springdoc-openapi 3.2.1 e Swagger Core 3.0.0 restano
+	fuori dalla linea 2.0.x: vanno sulla linea 3.11.x (2.1.0-SNAPSHOT).
+
+	* [Build]
+	Aggiornamento dipendenze
+	- jaxb2-maven-plugin: 4.2.0 -> 4.3.0
+
+	Verificato con la build completa di govpay-fdr-batch (355 test) e
+	govpay-console-api (1455 test, client rigenerati con OpenAPI Generator
+	7.28.0), nessun errore.
+
 2026-11-08  Giuliano Pintori <giuliano.pintori@link.it>
 
 	* [BOM]
