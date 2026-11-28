@@ -59,11 +59,11 @@
         <resource.delimiter>@</resource.delimiter>
 
         <!-- Spring -->
-        <spring-boot.version>4.1.3</spring-boot.version>
-        <spring-framework.version>7.0.11</spring-framework.version>
-        <spring-security.version>7.1.3</spring-security.version>
-        <spring-data.version>2026.0.3</spring-data.version>
-        <spring-batch.version>6.0.6</spring-batch.version>
+        <spring-boot.version>4.2.0</spring-boot.version>
+        <spring-framework.version>7.1.0</spring-framework.version>
+        <spring-security.version>7.2.0</spring-security.version>
+        <spring-data.version>2026.1.0</spring-data.version>
+        <spring-batch.version>6.1.0</spring-batch.version>
 
         <!-- Database -->
         <hibernate.version>7.4.17.Final</hibernate.version>
@@ -76,12 +76,12 @@
 
         <!-- Logging -->
         <slf4j.version>2.0.20</slf4j.version>
-        <logback.version>1.6.8</logback.version> <!-- override Spring Boot (4.1.1 fornisce 1.5.38) per CVE-2026-19880: affette tutte le versioni da 0.9.14 a 1.6.2, nessun backport sul ramo 1.5.x -->
+        <logback.version>1.6.8</logback.version> <!-- override Spring Boot (4.2.0 fornisce 1.6.6); CVE-2026-19880 affette 0.9.14-1.6.2 -->
         <log4j2.version>2.26.1</log4j2.version> <!-- override Spring Boot per CVE-2026-49844: vedi log4j-bom in dependencyManagement -->
 
         <!-- JSON/XML -->
         <jackson.version>3.3.0</jackson.version>
-        <jackson2.version>2.23.0</jackson2.version> <!-- override Spring Boot (4.1.2 fornisce 2.21.7) per il ramo Jackson 2 residuo: vedi jackson-bom 2.x in dependencyManagement -->
+        <jackson2.version>2.23.0</jackson2.version> <!-- override Spring Boot (4.2.0 fornisce 2.21.8) per il ramo Jackson 2 residuo: vedi jackson-bom 2.x in dependencyManagement -->
         <jakarta-xml-bind.version>4.0.5</jakarta-xml-bind.version>
         <jaxb-runtime.version>4.0.9</jaxb-runtime.version>
         <jaxb2-maven-plugin.version>4.3.0</jaxb2-maven-plugin.version>
@@ -102,23 +102,22 @@
         <mapstruct.version>1.6.3</mapstruct.version>
 
         <!-- Testing -->
-        <junit-jupiter.version>6.1.3</junit-jupiter.version> <!-- override Spring Boot (4.1.1 fornisce 6.0.3): junit-bom importato prima di spring-boot-dependencies -->
+        <junit-jupiter.version>6.1.3</junit-jupiter.version> <!-- junit-bom importato prima di spring-boot-dependencies (Spring Boot 4.2.0 fornisce la stessa 6.1.3) -->
         <mockito.version>5.25.0</mockito.version>
         <assertj.version>3.27.7</assertj.version>
         <testcontainers.version>2.0.5</testcontainers.version>
 
         <!-- API Documentation -->
-        <springdoc-openapi.version>3.2.0</springdoc-openapi.version>
-        <!-- Override swagger-ui (springdoc 3.2.0 lo tira transitivamente a 5.34.0, con
-             DOMPurify 3.4.16): 5.34.1 porta DOMPurify a 3.4.17 e risolve
-             CVE-2026-116802/116803/116804. Da togliere quando springdoc porta la 5.34.1 -->
-        <swagger-ui.version>5.34.1</swagger-ui.version>
+        <springdoc-openapi.version>3.2.1</springdoc-openapi.version>
+        <!-- Versione del webjar swagger-ui (springdoc 3.2.1 porta la 5.35.1), letta anche
+             dai progetti con springdoc.swagger-ui.version=@swagger-ui.version@ -->
+        <swagger-ui.version>5.36.0</swagger-ui.version>
 
         <!-- OpenAPI Generator -->
         <openapi.tool.codegen.version>7.28.0</openapi.tool.codegen.version>
         <jackson-databind-nullable.version>0.2.13</jackson-databind-nullable.version>
         <swagger-v1.version>1.6.17</swagger-v1.version>
-        <swagger-v3.version>2.2.55</swagger-v3.version>
+        <swagger-v3.version>3.0.0</swagger-v3.version>
 
         <!-- JaCoCo -->
         <jacoco.version>0.8.16</jacoco.version>
@@ -174,7 +173,7 @@
 
             <!--
                 Jackson 2 BOM: GovPay usa Jackson 3, ma il ramo 2.x resta
-                gestito da spring-boot-dependencies (4.1.2 fornisce 2.21.7) e
+                gestito da spring-boot-dependencies (4.2.0 fornisce 2.21.8) e
                 puo' arrivare transitivamente. Import PRIMA di
                 spring-boot-dependencies per forzare ${jackson2.version}. Fix per:
                 GHSA-q4xh-88c3-wmh7 / CVE-2026-68497 (HIGH, CVSS 7.5: DoS
@@ -503,7 +502,7 @@
                 <artifactId>springdoc-openapi-starter-webflux-ui</artifactId>
                 <version>${springdoc-openapi.version}</version>
             </dependency>
-            <!-- Override swagger-ui per CVE DOMPurify (vedi swagger-ui.version) -->
+            <!-- Webjar swagger-ui (vedi swagger-ui.version) -->
             <dependency>
                 <groupId>org.webjars</groupId>
                 <artifactId>swagger-ui</artifactId>
