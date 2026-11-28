@@ -1,6 +1,6 @@
 # GovPay BOM 2.0.5
 
-Data rilascio: 2026-11-27
+Data rilascio: 2026-11-28
 
 Release di sicurezza e manutenzione: porta Spring Boot a 4.1.3 con le
 correzioni di sicurezza di Spring Framework, Spring Security e Spring Data
@@ -94,10 +94,12 @@ Con Maven più vecchi la build si ferma subito con un messaggio esplicito.
 ### Profilo `dist` per gli script SQL dei batch
 
 Nuovo profilo, non attivo di default: estrae gli schemi Spring Batch da
-`spring-batch-core` e gli script di svecchiamento da govpay-common
-(`govpay-common.sql.version`) e li impacchetta in `target/sql.zip` con
+`spring-batch-core` e gli script di svecchiamento (`sql/cleanup/**`) dalla
+govpay-common che il batch ha già tra le dipendenze
+(`dependency:unpack-dependencies`), e li impacchetta in `target/sql.zip` con
 `maven-assembly-plugin`. Il batch fornisce solo `src/assembly/sql.xml` e si
-attiva con `mvn -Pjar,dist`.
+attiva con `mvn -Pjar,dist`. Un batch con una govpay-common che non contiene
+gli script ottiene un `sql.zip` con i soli schemi Spring Batch.
 
 ### Filtro delle risorse
 

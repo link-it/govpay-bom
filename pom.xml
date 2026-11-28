@@ -6,12 +6,12 @@
 
 	<groupId>org.gov4j.govpay</groupId>
 	<artifactId>govpay-bom</artifactId>
-	<version>2.0.5-SNAPSHOT</version>
+	<version>2.0.5</version>
 	<packaging>pom</packaging>
 
 	<name>GovPay BOM</name>
 	<description>Parent POM for dependency version management across GovPay projects</description>
-	<url>https://gov4j.org/maven/govpay/govpay-bom/2.0.5-SNAPSHOT</url>
+	<url>https://gov4j.org/maven/govpay/govpay-bom/2.0.5</url>
 
 	<licenses>
 		<license>
@@ -150,13 +150,6 @@
         <maven-deploy-plugin.version>3.2.0</maven-deploy-plugin.version>
         <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
         <maven.min.version>3.8.1</maven.min.version> <!-- minimo richiesto da dependency-check-maven 13.x -->
-        <!-- Versione di govpay-common da cui il profilo dist estrae gli script di
-             svecchiamento dei metadati Spring Batch. Volutamente distinta da
-             govpay-common.version, che e' la dipendenza di codice del singolo
-             batch: quegli script agiscono solo sulle tabelle BATCH_*, identiche
-             in ogni versione, e devono arrivare a tutti i batch anche a quelli
-             fermi a una govpay-common piu' vecchia. -->
-        <govpay-common.sql.version>2.0.4-SNAPSHOT</govpay-common.sql.version>
         <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
         <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
         <spring-boot-maven-plugin.version>${spring-boot.version}</spring-boot-maven-plugin.version>
@@ -702,21 +695,29 @@
                                         <includes>org/springframework/batch/core/schema-*.sql,org/springframework/batch/core/migration/**</includes>
                                         <outputDirectory>${project.build.directory}/sql-upstream</outputDirectory>
                                     </artifactItem>
-
-                                    <!-- Svecchiamento dei metadati Spring Batch: sorgente unica in
-                                         govpay-common, cosi' la logica di retention non viene
-                                         duplicata nei repository dei batch. -->
-                                    <artifactItem>
-                                        <groupId>org.gov4j.govpay</groupId>
-                                        <artifactId>govpay-common</artifactId>
-                                        <version>${govpay-common.sql.version}</version>
-                                        <type>jar</type>
-                                        <includes>sql/cleanup/**</includes>
-                                        <outputDirectory>${project.build.directory}/sql-govpay-common</outputDirectory>
-                                    </artifactItem>
                                 </artifactItems>
                                 <!-- spring-batch-core e' una SNAPSHOT solo in sviluppo, ma il
                                      default del plugin non riestrae gli snapshot gia' scompattati -->
+                                <overWriteSnapshots>true</overWriteSnapshots>
+                            </configuration>
+                        </execution>
+
+                        <!-- Svecchiamento dei metadati Spring Batch: sorgente unica in
+                             govpay-common, cosi' la logica di retention non viene
+                             duplicata nei repository dei batch. Gli script sono presi
+                             dalla govpay-common che il batch ha gia' tra le dipendenze,
+                             quindi il BOM non deve conoscerne la versione. -->
+                        <execution>
+                            <id>unpack-govpay-common-sql</id>
+                            <phase>prepare-package</phase>
+                            <goals>
+                                <goal>unpack-dependencies</goal>
+                            </goals>
+                            <configuration>
+                                <includeGroupIds>org.gov4j.govpay</includeGroupIds>
+                                <includeArtifactIds>govpay-common</includeArtifactIds>
+                                <includes>sql/cleanup/**</includes>
+                                <outputDirectory>${project.build.directory}/sql-govpay-common</outputDirectory>
                                 <overWriteSnapshots>true</overWriteSnapshots>
                             </configuration>
                         </execution>

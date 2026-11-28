@@ -1,3 +1,21 @@
+2026-11-28  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* Rilasciata versione 2.0.5
+
+	* [Build]
+	Correzione
+	- Profilo dist: gli script di svecchiamento dei metadati Spring Batch
+	  sono estratti con dependency:unpack-dependencies dalla govpay-common
+	  che il batch ha gia' tra le dipendenze. Rimossa la proprieta'
+	  govpay-common.sql.version: il BOM non dipende piu' da una versione
+	  (snapshot) di govpay-common e il rilascio non richiede prima quello
+	  di govpay-common. Tutti i batch con il profilo dist usano ormai una
+	  govpay-common che contiene gli script.
+
+	Verificato con mvn -Pjar,dist package su govpay-fdr-batch,
+	govpay-aca-batch, govpay-rt-batch e govpay-iban-batch: sql.zip contiene
+	i 6 script di sql/cleanup.
+
 2026-11-27  Giuliano Pintori <giuliano.pintori@link.it>
 
 	* [BOM]
