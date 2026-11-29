@@ -1,3 +1,87 @@
+2026-11-29  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* [BOM]
+	Pulizia
+	Rimosso l'override di MySQL Connector/J (mysql.version e voce in
+	dependencyManagement), introdotto per CVE-2026-60586/60623/60624/61082:
+	Spring Boot 4.2.0 gestisce gia' la stessa 26.10.0.
+
+2026-11-28  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* [BOM]
+	Aggiornamento dipendenze (linea 2.1.x, ramo 3.11.x)
+	- Spring Boot: 4.1.3 -> 4.2.0
+	- Spring Framework: 7.0.11 -> 7.1.0
+	- Spring Security: 7.1.3 -> 7.2.0
+	- Spring Data: 2026.0.3 -> 2026.1.0
+	- Spring Batch: 6.0.6 -> 6.1.0
+	- springdoc-openapi: 3.2.0 -> 3.2.1
+	- Swagger v3 (Swagger Core): 2.2.55 -> 3.0.0
+	- Swagger UI: 5.34.1 -> 5.36.0
+
+	Spring Boot 4.2.0 porta Micrometer 1.18.0, Netty 4.2.20.Final e
+	Tomcat 11.0.27. Restano gli override di Logback (1.6.8, Spring Boot
+	fornisce 1.6.6), Jackson 3 (3.3.0, fornisce 3.1.8), Jackson 2 (2.23.0,
+	fornisce 2.21.8), Hibernate, PostgreSQL, SQL Server JDBC, Commons Lang3
+	e Mockito, tutti piu' recenti di quelli di Spring Boot. swagger-ui.version
+	non e' piu' un override di sicurezza ma resta: i progetti la leggono con
+	springdoc.swagger-ui.version=@swagger-ui.version@.
+
+	Swagger Core 3.0 usa Jackson 3 e non porta piu' transitivamente
+	jackson-databind e jackson-datatype-jsr310 di Jackson 2: i progetti
+	che registrano JsonNullableModule (Jackson 2) devono passare a
+	JsonNullableJackson3Module, quelli che usano ancora Jackson 2 devono
+	dichiararne le dipendenze (versioni gestite dal BOM Jackson 2).
+
+	Verificato su 3.11.x con govpay-common (860 test),
+	govpay-common-pendenze (297), govpay-fdr-batch (356), govpay-rt-batch
+	(254), govpay-tracciati-batch (40), govpay-aca-batch (196), con
+	sql.zip completo, e, con le correzioni Jackson, govpay-console-api
+	(1596), govpay-pendenze-api (491) e govpay-riconciliazioni-api (4).
+
+	* Rilasciata versione 2.0.5
+
+	* [Build]
+	Correzione
+	- Profilo dist: gli script di svecchiamento dei metadati Spring Batch
+	  sono estratti con dependency:unpack-dependencies dalla govpay-common
+	  che il batch ha gia' tra le dipendenze. Rimossa la proprieta'
+	  govpay-common.sql.version: il BOM non dipende piu' da una versione
+	  (snapshot) di govpay-common e il rilascio non richiede prima quello
+	  di govpay-common. Tutti i batch con il profilo dist usano ormai una
+	  govpay-common che contiene gli script.
+
+	Verificato con mvn -Pjar,dist package su govpay-fdr-batch,
+	govpay-aca-batch, govpay-rt-batch e govpay-iban-batch: sql.zip contiene
+	i 6 script di sql/cleanup.
+
+2026-11-27  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* [BOM]
+	Aggiornamento dipendenze
+	- Spring Boot: 4.1.2 -> 4.1.3
+	- Spring Framework: 7.0.10 -> 7.0.11
+	- Spring Security: 7.1.2 -> 7.1.3
+	- Spring Data: 2026.0.2 -> 2026.0.3
+	- Hibernate ORM: 7.4.15.Final -> 7.4.17.Final
+	- Logback: 1.6.6 -> 1.6.8
+	- PostgreSQL JDBC: 42.7.14 -> 42.7.15
+	- Microsoft SQL Server JDBC: 13.6.2.jre11 -> 13.6.3.jre11
+	- Swagger v1 (swagger-annotations): 1.6.16 -> 1.6.17
+	- Apache Commons Lang3: 3.21.0 -> 3.22.0
+	- Mockito: 5.24.0 -> 5.25.0
+	- OpenAPI Generator: 7.27.0 -> 7.28.0
+
+	Spring Boot 4.2, springdoc-openapi 3.2.1 e Swagger Core 3.0.0 restano
+	fuori dalla linea 2.0.x: vanno sulla linea 3.11.x (2.1.0-SNAPSHOT).
+
+	* [Build]
+	Aggiornamento dipendenze
+	- jaxb2-maven-plugin: 4.2.0 -> 4.3.0
+
+	Verificato con la build completa di govpay-fdr-batch (355 test) e
+	govpay-console-api (1455 test, client rigenerati con OpenAPI Generator
+	7.28.0), nessun errore.
 2026-11-09  Giuliano Pintori <giuliano.pintori@link.it>
 
 	* [Release] Ramo 3.11.x: versione 2.1.0-SNAPSHOT
