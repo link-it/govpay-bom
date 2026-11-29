@@ -1,3 +1,11 @@
+2026-11-29  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* [BOM]
+	Pulizia
+	Rimosso l'override di MySQL Connector/J (mysql.version e voce in
+	dependencyManagement), introdotto per CVE-2026-60586/60623/60624/61082:
+	Spring Boot 4.2.0 gestisce gia' la stessa 26.10.0.
+
 2026-11-28  Giuliano Pintori <giuliano.pintori@link.it>
 
 	* [BOM]
