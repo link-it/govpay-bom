@@ -1,3 +1,12 @@
+2026-12-04  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* [Build]
+	Modifica
+	- OWASP dependency-check: disabilitato di default l'analizzatore OSS
+	  Index (owasp.ossindex.analyzer.enabled: true -> false); l'analisi usa
+	  il database NVD. Si riattiva con -Dowasp.ossindex.analyzer.enabled=true
+	  o ridefinendo la proprieta' nel progetto.
+
 2026-11-29  Giuliano Pintori <giuliano.pintori@link.it>
 
 	* [BOM]
