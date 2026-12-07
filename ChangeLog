@@ -1,5 +1,7 @@
 2026-12-07  Giuliano Pintori <giuliano.pintori@link.it>
 
+	* Rilasciata versione 2.0.6
+
 	* [BOM]
 	Aggiornamento dipendenze
 	- Swagger v3 (swagger-annotations): 2.2.55 -> 2.2.56
