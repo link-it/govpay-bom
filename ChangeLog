@@ -1,3 +1,10 @@
+2026-12-07  Giuliano Pintori <giuliano.pintori@link.it>
+
+	* [BOM]
+	Aggiornamento dipendenze
+	- Swagger v3 (swagger-annotations): 2.2.55 -> 2.2.56
+	- Swagger UI: 5.34.1 -> 5.36.0
+
 2026-12-04  Giuliano Pintori <giuliano.pintori@link.it>
 
 	* [Build]
